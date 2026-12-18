@@ -18,6 +18,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Container;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.utils.Align;
+import feri.zanemersic.assets.RegionNames;
 
 public class IntroScreen extends ScreenAdapter {
     private final Main game;
@@ -26,11 +27,14 @@ public class IntroScreen extends ScreenAdapter {
     private Stage stage;
     private TextureAtlas tileAtlas;
     private Skin skin;
+    private TextureAtlas backgroundAtlas;
     private static final float TILE_SIZE = 128f;
     private static final int TILES_PER_SIDE = 8;
     private static final float BOARD_SIZE = TILE_SIZE * TILES_PER_SIDE;
     private static final float BOARD_X = (GameConfig.WORLD_WIDTH - BOARD_SIZE) / 2f;
     private static final float BOARD_Y = (GameConfig.WORLD_HEIGHT - BOARD_SIZE) / 2f;
+    private static final float BACKGROUND_ZOOM = 2.5f;
+    private static final float BOARD_START = 2.8f;
 
     public IntroScreen(Main game) {
         this.game = game;
@@ -41,6 +45,9 @@ public class IntroScreen extends ScreenAdapter {
     public void show() {
         viewport = new FitViewport(GameConfig.WORLD_WIDTH, GameConfig.WORLD_HEIGHT);
         stage = new Stage(viewport, game.getBatch());
+
+        backgroundAtlas = assetManager.get(AssetDescriptors.BACKGROUND_ATLAS);
+        createBackground();
 
         tileAtlas = assetManager.get(AssetDescriptors.TILE_ATLAS);
         createBoard();
@@ -99,7 +106,7 @@ public class IntroScreen extends ScreenAdapter {
             tile.setPosition(x, GameConfig.WORLD_HEIGHT);
 
             tile.addAction(Actions.sequence(
-                Actions.delay(i * 0.08f),
+                Actions.delay(BOARD_START + i * 0.08f),
                 Actions.moveTo(x, y, 0.4f, Interpolation.bounceOut)
             ));
 
@@ -126,7 +133,7 @@ public class IntroScreen extends ScreenAdapter {
         titleContainer.getColor().a = 0f;
 
         titleContainer.addAction(Actions.sequence(
-            Actions.delay(2.6f),
+            Actions.delay(BOARD_START + 2.6f),
             Actions.parallel(
                 Actions.fadeIn(0.6f),
                 Actions.scaleTo(1f, 1f, 0.6f, Interpolation.swingOut)
@@ -134,5 +141,22 @@ public class IntroScreen extends ScreenAdapter {
         ));
 
         stage.addActor(titleContainer);
+    }
+
+    private void createBackground() {
+        Image background = new Image(backgroundAtlas.findRegion(RegionNames.BACKGROUND_3));
+        background.setSize(GameConfig.WORLD_WIDTH, GameConfig.WORLD_HEIGHT);
+
+        background.setScale(BACKGROUND_ZOOM);
+        background.setPosition(0f, GameConfig.WORLD_HEIGHT * (1f - BACKGROUND_ZOOM));
+        background.getColor().a = 0f;
+
+        background.addAction(Actions.sequence(
+            Actions.fadeIn(0.5f),
+            Actions.moveTo(0f, 0f, 1.5f, Interpolation.sine),
+            Actions.scaleTo(1f, 1f, 0.8f, Interpolation.pow2Out)
+        ));
+
+        stage.addActor(background);
     }
 }
