@@ -2,11 +2,13 @@ package feri.zanemersic;
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.assets.AssetManager;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import feri.zanemersic.assets.AssetDescriptors;
 
 public class Main extends Game {
     private AssetManager assetManager;
+    private SpriteBatch batch;
 
     @Override
     public void create() {
@@ -54,9 +56,21 @@ public class Main extends Game {
         assetManager.load(AssetDescriptors.SOUND_UI_MENU_CLOSE);
         assetManager.load(AssetDescriptors.SOUND_UI_MENU_OPEN);
 
+        assetManager.load(AssetDescriptors.UI_SKIN);
+
         assetManager.finishLoading();
 
-        // SET SCREEN;
+        batch = new SpriteBatch();
+
+        //setScreen(new IntroScreen(this));
+    }
+
+    public AssetManager getAssetManager() {
+        return assetManager;
+    }
+
+    public SpriteBatch getBatch() {
+        return batch;
     }
 
     @Override
@@ -66,5 +80,7 @@ public class Main extends Game {
         if (assetManager != null) {
             assetManager.dispose();
         }
+
+        batch.dispose();
     }
 }

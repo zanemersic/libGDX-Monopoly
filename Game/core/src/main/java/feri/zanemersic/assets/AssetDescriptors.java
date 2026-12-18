@@ -6,6 +6,7 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.ParticleEffect;
 import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.assets.loaders.ParticleEffectLoader.ParticleEffectParameter;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 
 public final class AssetDescriptors {
 
@@ -14,6 +15,7 @@ public final class AssetDescriptors {
     public static final AssetDescriptor<TextureAtlas> FIGURE_ATLAS = new AssetDescriptor<>(AssetPaths.FIGURE_ATLAS, TextureAtlas.class);
     public static final AssetDescriptor<TextureAtlas> PARTICLE_ATLAS = new AssetDescriptor<>(AssetPaths.EFFECT_ATLAS, TextureAtlas.class);
     public static final AssetDescriptor<TextureAtlas> TILE_ATLAS = new AssetDescriptor<>(AssetPaths.TILES_ATLAS, TextureAtlas.class);
+    public static final AssetDescriptor<Skin> UI_SKIN = new AssetDescriptor<Skin>(AssetPaths.UI_SKIN, Skin.class);
 
     // FONT
     public static final AssetDescriptor<BitmapFont> FONT = new AssetDescriptor<>(AssetPaths.FONT, BitmapFont.class);

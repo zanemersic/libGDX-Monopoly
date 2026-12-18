@@ -51,6 +51,7 @@ public final class AssetPaths {
     public static final String UI_BUTTON_CLICK_SOUND = "sounds/UI/button-click.wav";
     public static final String UI_MENU_CLOSE_SOUND = "sounds/UI/menu-close.wav";
     public static final String UI_MENU_OPEN_SOUND = "sounds/UI/menu-open.wav";
+    public static final String UI_SKIN = "ui/skin.json";
     private AssetPaths() {
     }
 }
