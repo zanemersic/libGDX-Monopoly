@@ -1,12 +1,12 @@
 {
-  com.badlogic.gdx.graphics.g2d.BitmapFont: { 
-    default: { file: com/badlogic/gdx/utils/arial-15.fnt }
+  com.badlogic.gdx.graphics.g2d.BitmapFont: {
+    default: { file: font/pixel.fnt }
   },
   com.badlogic.gdx.graphics.Color: {
     white: { r: 1, g: 1, b: 1, a: 1 },
     gray: { r: 0.5, g: 0.5, b: 0.5, a: 1 },
     black: { r: 0, g: 0, b: 0, a: 1 },
-    
+
     up: { r: 0.6, g: 0.6, b: 0.6, a: 1 },
     over: { r: 0.5, g: 0.5, b: 0.5, a: 1 },
     down: { r: 0, g: 0.3, b: 0.5, a: 1 },
@@ -16,7 +16,7 @@
     background: { r: 0.8, g: 0.8, b: 0.8, a: 1 },
     selection: { r: 0, g: 0.3, b: 0.5, a: 1 },
     semiTransparent: { r: 0, g: 0, b: 0, a: 0.6 },
-    
+
     font: down
     fontOver: down
     fontDown: gray
@@ -120,9 +120,9 @@
     background: { background: list, fontColorUnselected: font, selection: selection, fontColorSelected: fontDown, font: default }
   },
   com.badlogic.gdx.scenes.scene2d.ui.ProgressBar$ProgressBarStyle: {
-    default-horizontal: { background: progressHorizontal, knobBefore: progressHorizontalKnob, 
+    default-horizontal: { background: progressHorizontal, knobBefore: progressHorizontalKnob,
       disabledBackground: progressHorizontalDisabled, disabledKnobBefore: progressHorizontalKnobDisabled },
-    default-vertical: { background: progressVertical, knobBefore: progressVerticalKnob, 
+    default-vertical: { background: progressVertical, knobBefore: progressVerticalKnob,
       disabledBackground: progressVerticalDisabled, disabledKnobBefore: progressVerticalKnobDisabled }
   },
   com.badlogic.gdx.scenes.scene2d.ui.ScrollPane$ScrollPaneStyle: {
@@ -131,7 +131,7 @@
   },
   com.badlogic.gdx.scenes.scene2d.ui.SelectBox$SelectBoxStyle: {
     default: { font: default, fontColor: font, disabledFontColor: fontDisabled, background: selectBox, backgroundOver: selectOver,
-      backgroundOpen: selectDown, backgroundDisabled: selectDisabled, scrollStyle: default, listStyle: 
+      backgroundOpen: selectDown, backgroundDisabled: selectDisabled, scrollStyle: default, listStyle:
       	{ background: selectList, fontColorUnselected: font, selection: selection, fontColorSelected: fontDown, font: default }
       }
   },
