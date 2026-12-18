@@ -5,6 +5,7 @@ import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import feri.zanemersic.assets.AssetDescriptors;
+import feri.zanemersic.screen.IntroScreen;
 
 public class Main extends Game {
     private AssetManager assetManager;
@@ -62,7 +63,7 @@ public class Main extends Game {
 
         batch = new SpriteBatch();
 
-        //setScreen(new IntroScreen(this));
+        setScreen(new IntroScreen(this));
     }
 
     public AssetManager getAssetManager() {
