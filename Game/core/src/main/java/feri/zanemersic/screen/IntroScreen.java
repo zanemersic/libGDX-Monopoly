@@ -2,12 +2,16 @@ package feri.zanemersic.screen;
 
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.assets.AssetManager;
+import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
-
+import com.badlogic.gdx.math.Interpolation;
+import com.badlogic.gdx.scenes.scene2d.actions.Actions;
+import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import feri.zanemersic.Main;
+import feri.zanemersic.assets.AssetDescriptors;
 import feri.zanemersic.config.GameConfig;
 
 public class IntroScreen extends ScreenAdapter {
@@ -15,6 +19,12 @@ public class IntroScreen extends ScreenAdapter {
     private final AssetManager assetManager;
     private Viewport viewport;
     private Stage stage;
+    private TextureAtlas tileAtlas;
+    private static final float TILE_SIZE = 128f;
+    private static final int TILES_PER_SIDE = 8;
+    private static final float BOARD_SIZE = TILE_SIZE * TILES_PER_SIDE;
+    private static final float BOARD_X = (GameConfig.WORLD_WIDTH - BOARD_SIZE) / 2f;
+    private static final float BOARD_Y = (GameConfig.WORLD_HEIGHT - BOARD_SIZE) / 2f;
 
     public IntroScreen(Main game) {
         this.game = game;
@@ -25,6 +35,9 @@ public class IntroScreen extends ScreenAdapter {
     public void show() {
         viewport = new FitViewport(GameConfig.WORLD_WIDTH, GameConfig.WORLD_HEIGHT);
         stage = new Stage(viewport, game.getBatch());
+
+        tileAtlas = assetManager.get(AssetDescriptors.TILE_ATLAS);
+        createBoard();
     }
 
     @Override
@@ -47,5 +60,41 @@ public class IntroScreen extends ScreenAdapter {
     @Override
     public void dispose() {
         stage.dispose();
+    }
+
+    private void createBoard() {
+        for (int i = 0; i < GameConfig.BOARD_LAYOUT.length; i++) {
+
+            int col;
+            int row;
+            if (i <= 7) {
+                col = i;
+                row = 0;
+            } else if (i <= 14) {
+                col = 7;
+                row = i - 7;
+            } else if (i <= 21) {
+                col = 21 - i;
+                row = 7;
+            } else {
+                col = 0;
+                row = 28 - i;
+            }
+
+            float x = BOARD_X + col * TILE_SIZE;
+            float y = BOARD_Y + row * TILE_SIZE;
+
+            Image tile = new Image(tileAtlas.findRegion(GameConfig.BOARD_LAYOUT[i]));
+            tile.setSize(TILE_SIZE, TILE_SIZE);
+
+            tile.setPosition(x, GameConfig.WORLD_HEIGHT);
+
+            tile.addAction(Actions.sequence(
+                Actions.delay(i * 0.08f),
+                Actions.moveTo(x, y, 0.4f, Interpolation.bounceOut)
+            ));
+
+            stage.addActor(tile);
+        }
     }
 }
