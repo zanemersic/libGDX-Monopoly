@@ -13,6 +13,11 @@ import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import feri.zanemersic.Main;
 import feri.zanemersic.assets.AssetDescriptors;
 import feri.zanemersic.config.GameConfig;
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.scenes.scene2d.ui.Container;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.utils.Align;
 
 public class IntroScreen extends ScreenAdapter {
     private final Main game;
@@ -20,6 +25,7 @@ public class IntroScreen extends ScreenAdapter {
     private Viewport viewport;
     private Stage stage;
     private TextureAtlas tileAtlas;
+    private Skin skin;
     private static final float TILE_SIZE = 128f;
     private static final int TILES_PER_SIDE = 8;
     private static final float BOARD_SIZE = TILE_SIZE * TILES_PER_SIDE;
@@ -38,6 +44,9 @@ public class IntroScreen extends ScreenAdapter {
 
         tileAtlas = assetManager.get(AssetDescriptors.TILE_ATLAS);
         createBoard();
+
+        skin = assetManager.get(AssetDescriptors.UI_SKIN);
+        createTitle();
     }
 
     @Override
@@ -96,5 +105,34 @@ public class IntroScreen extends ScreenAdapter {
 
             stage.addActor(tile);
         }
+    }
+
+    private void createTitle() {
+        Label title = new Label("MONOPOLY", skin, "white");
+        title.setFontScale(2.5f);
+        title.setColor(Color.GOLD);
+
+        Container<Label> titleContainer = new Container<>(title);
+        titleContainer.setTransform(true);
+        titleContainer.pack();
+        titleContainer.setOrigin(Align.center);
+
+        titleContainer.setPosition(
+            (GameConfig.WORLD_WIDTH - titleContainer.getWidth()) / 2f,
+            (GameConfig.WORLD_HEIGHT - titleContainer.getHeight()) / 2f
+        );
+
+        titleContainer.setScale(0f);
+        titleContainer.getColor().a = 0f;
+
+        titleContainer.addAction(Actions.sequence(
+            Actions.delay(2.6f),
+            Actions.parallel(
+                Actions.fadeIn(0.6f),
+                Actions.scaleTo(1f, 1f, 0.6f, Interpolation.swingOut)
+            )
+        ));
+
+        stage.addActor(titleContainer);
     }
 }
