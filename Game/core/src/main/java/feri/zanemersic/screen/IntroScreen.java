@@ -19,6 +19,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.utils.Align;
 import feri.zanemersic.assets.RegionNames;
+import com.badlogic.gdx.Gdx;
 
 public class IntroScreen extends ScreenAdapter {
     private final Main game;
@@ -28,6 +29,7 @@ public class IntroScreen extends ScreenAdapter {
     private TextureAtlas tileAtlas;
     private Skin skin;
     private TextureAtlas backgroundAtlas;
+    private float elapsed = 0f;
     private static final float TILE_SIZE = 128f;
     private static final int TILES_PER_SIDE = 8;
     private static final float BOARD_SIZE = TILE_SIZE * TILES_PER_SIDE;
@@ -35,6 +37,7 @@ public class IntroScreen extends ScreenAdapter {
     private static final float BOARD_Y = (GameConfig.WORLD_HEIGHT - BOARD_SIZE) / 2f;
     private static final float BACKGROUND_ZOOM = 2.5f;
     private static final float BOARD_START = 2.8f;
+    private static final float INTRO_DURATION = 7.5f;
 
     public IntroScreen(Main game) {
         this.game = game;
@@ -54,6 +57,11 @@ public class IntroScreen extends ScreenAdapter {
 
         skin = assetManager.get(AssetDescriptors.UI_SKIN);
         createTitle();
+
+        stage.getRoot().addAction(Actions.sequence(
+            Actions.delay(INTRO_DURATION - 0.5f),
+            Actions.fadeOut(0.5f)
+        ));
     }
 
     @Override
@@ -63,7 +71,14 @@ public class IntroScreen extends ScreenAdapter {
 
     @Override
     public void render(float delta) {
-        ScreenUtils.clear(0f,0f,0f, 0f);
+        ScreenUtils.clear(0f, 0f, 0f, 0f);
+
+        elapsed += delta;
+        if (elapsed > INTRO_DURATION) {
+            game.setScreen(new MenuScreen(game));
+            return;
+        }
+
         stage.act(delta);
         stage.draw();
     }
