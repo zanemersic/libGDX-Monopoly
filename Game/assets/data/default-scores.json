@@ -1,0 +1,22 @@
+[
+  { "name": "MAJA",  "figure": "red",    "money": 12450 },
+  { "name": "LUKA",  "figure": "blue",   "money": 11800 },
+  { "name": "NIKA",  "figure": "green",  "money": 10920 },
+  { "name": "TIM",   "figure": "yellow", "money": 9800 },
+  { "name": "EVA",   "figure": "blue",   "money": 9150 },
+  { "name": "JAKA",  "figure": "red",    "money": 8320 },
+  { "name": "SARA",  "figure": "yellow", "money": 7900 },
+  { "name": "ANZE",  "figure": "green",  "money": 7150 },
+  { "name": "ZIGA",  "figure": "red",    "money": 6870 },
+  { "name": "PIA",   "figure": "blue",   "money": 6400 },
+  { "name": "ROK",   "figure": "green",  "money": 5980 },
+  { "name": "TINA",  "figure": "yellow", "money": 5275 },
+  { "name": "MATIC", "figure": "red",    "money": 4900 },
+  { "name": "LANA",  "figure": "blue",   "money": 4380 },
+  { "name": "NEJC",  "figure": "green",  "money": 3900 },
+  { "name": "ULA",   "figure": "yellow", "money": 3420 },
+  { "name": "GAL",   "figure": "red",    "money": 2870 },
+  { "name": "KAJA",  "figure": "blue",   "money": 2150 },
+  { "name": "MIHA",  "figure": "green",  "money": 1600 },
+  { "name": "EMA",   "figure": "yellow", "money": 950 }
+]

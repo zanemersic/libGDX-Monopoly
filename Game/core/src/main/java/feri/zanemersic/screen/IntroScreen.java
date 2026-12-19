@@ -12,6 +12,7 @@ import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import feri.zanemersic.Main;
 import feri.zanemersic.assets.AssetDescriptors;
+import feri.zanemersic.common.GameManager;
 import feri.zanemersic.config.GameConfig;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.scenes.scene2d.ui.Container;
@@ -159,7 +160,7 @@ public class IntroScreen extends ScreenAdapter {
     }
 
     private void createBackground() {
-        Image background = new Image(backgroundAtlas.findRegion(RegionNames.BACKGROUND_3));
+        Image background = new Image(backgroundAtlas.findRegion(GameManager.INSTANCE.getBackgroundRegion()));
         background.setSize(GameConfig.WORLD_WIDTH, GameConfig.WORLD_HEIGHT);
 
         background.setScale(BACKGROUND_ZOOM);

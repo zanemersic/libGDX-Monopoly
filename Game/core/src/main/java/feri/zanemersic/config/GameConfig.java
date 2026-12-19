@@ -43,4 +43,14 @@ public class GameConfig {
         RegionNames.TREASURE_TILE            // 27
     };
 
+    public static final int MIN_PLAYERS = 2;
+    public static final int MAX_PLAYERS = 4;
+
+    public static final String[] BACKGROUNDS = {
+        RegionNames.BACKGROUND_3,   // lighthouse-cove
+        RegionNames.BACKGROUND_2,   // lantern-market
+        RegionNames.BACKGROUND_1    // glasshouse-gardens
+    };
+    public static final String[] BACKGROUND_NAMES = { "HARBOR", "MARKET", "GARDENS" };
+
 }

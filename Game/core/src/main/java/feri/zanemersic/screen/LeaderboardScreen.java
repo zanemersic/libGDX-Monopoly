@@ -10,37 +10,33 @@ import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.Align;
+import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import feri.zanemersic.Main;
 import feri.zanemersic.assets.AssetDescriptors;
 import feri.zanemersic.assets.RegionNames;
+import feri.zanemersic.common.GameManager;
+import feri.zanemersic.common.GameResult;
 import feri.zanemersic.config.GameConfig;
 
 public class LeaderboardScreen extends ScreenAdapter {
 
     private static final float TEXT_SCALE = 2f;
     private static final float ICON_SIZE = 64f;
-    private static final float RANK_WIDTH = 140f;
-    private static final float NAME_WIDTH = 560f;
+    private static final float RANK_WIDTH = 200f;    // "20." = 3 znaki po 64
+    private static final float NAME_WIDTH = 520f;    // 8 znakov po 64
     private static final float MONEY_WIDTH = 400f;
+    private static final float ROW_HEIGHT = ICON_SIZE + 12f;     // ikona + pad zgoraj in spodaj
+    private static final float LIST_HEIGHT = 7.5f * ROW_HEIGHT;
     private static final Color BRONZE = new Color(0.80f, 0.50f, 0.20f, 1f);
-    private static final Result[] RESULTS = {
-        new Result("MAJA", RegionNames.RED_FIGURE, 12450),
-        new Result("LUKA", RegionNames.BLUE_FIGURE, 9800),
-        new Result("NIKA", RegionNames.GREEN_FIGURE, 8320),
-        new Result("TIM", RegionNames.YELLOW_FIGURE, 7150),
-        new Result("EVA", RegionNames.BLUE_FIGURE, 6400),
-        new Result("JAKA", RegionNames.RED_FIGURE, 5275),
-        new Result("SARA", RegionNames.YELLOW_FIGURE, 3900),
-        new Result("ANZE", RegionNames.GREEN_FIGURE, 2150)
-    };
 
     private final Main game;
     private final AssetManager assetManager;
@@ -50,6 +46,7 @@ public class LeaderboardScreen extends ScreenAdapter {
     private TextureAtlas backgroundAtlas;
     private TextureAtlas figureAtlas;
     private TextureAtlas particleAtlas;
+    private ScrollPane scrollPane;
 
     public LeaderboardScreen(Main game) {
         this.game = game;
@@ -68,6 +65,8 @@ public class LeaderboardScreen extends ScreenAdapter {
 
         stage.addActor(createBackground());
         stage.addActor(createUi());
+
+        stage.setScrollFocus(scrollPane);
 
         Gdx.input.setInputProcessor(stage);
     }
@@ -95,7 +94,7 @@ public class LeaderboardScreen extends ScreenAdapter {
     }
 
     private Actor createBackground() {
-        Image background = new Image(backgroundAtlas.findRegion(RegionNames.BACKGROUND_3));
+        Image background = new Image(backgroundAtlas.findRegion(GameManager.INSTANCE.getBackgroundRegion()));
         background.setSize(GameConfig.WORLD_WIDTH, GameConfig.WORLD_HEIGHT);
         return background;
     }
@@ -117,38 +116,60 @@ public class LeaderboardScreen extends ScreenAdapter {
         Table root = new Table();
         root.setFillParent(true);
         root.add(title).padBottom(30f).row();
-        root.add(createScoreTable()).padBottom(30f).row();
+        root.add(createScorePanel()).padBottom(30f).row();
         root.add(backButton).width(400f).height(120f);
 
         return root;
     }
+    private Table createScorePanel() {
+        Table header = createHeader();
+        Table rows = createRows();
 
-    private Table createScoreTable() {
-        Table table = new Table();
-        table.setBackground(skin.newDrawable("base", new Color(0f, 0f, 0f, 0.6f)));
-        table.pad(20f, 50f, 20f, 50f);
-        table.defaults().pad(6f, 20f, 6f, 20f);
+        scrollPane = new ScrollPane(rows, skin);
+        scrollPane.setScrollingDisabled(true, false);
+        scrollPane.setFadeScrollBars(false);
+        scrollPane.setScrollbarsOnTop(true);
 
-        table.add(createLabel("#", Color.SKY, Align.right)).width(RANK_WIDTH);
-        table.add();
-        table.add(createLabel("PLAYER", Color.SKY, Align.left)).width(NAME_WIDTH);
-        table.add(createLabel("MONEY", Color.SKY, Align.right)).width(MONEY_WIDTH);
-        table.add();
-        table.row();
+        Table panel = new Table();
+        panel.setBackground(skin.newDrawable("base", new Color(0f, 0f, 0f, 0.6f)));
+        panel.pad(20f, 50f, 20f, 50f);
+        panel.add(header).row();
+        panel.add(scrollPane).width(rows.getPrefWidth()).height(LIST_HEIGHT);
 
-        for (int i = 0; i < RESULTS.length; i++) {
-            Result result = RESULTS[i];
+        return panel;
+    }
+
+    private Table createHeader() {
+        Table header = new Table();
+        header.defaults().pad(6f, 20f, 6f, 20f);
+
+        header.add(createLabel("#", Color.SKY, Align.right)).width(RANK_WIDTH);
+        header.add().width(ICON_SIZE);
+        header.add(createLabel("PLAYER", Color.SKY, Align.left)).width(NAME_WIDTH);
+        header.add(createLabel("MONEY", Color.SKY, Align.right)).width(MONEY_WIDTH);
+        header.add().width(ICON_SIZE);
+
+        return header;
+    }
+
+    private Table createRows() {
+        Table rows = new Table();
+        rows.defaults().pad(6f, 20f, 6f, 20f);
+
+        Array<GameResult> results = GameManager.INSTANCE.getResults();
+        for (int i = 0; i < results.size; i++) {
+            GameResult result = results.get(i);
             Color color = rankColor(i);
 
-            table.add(createLabel((i + 1) + ".", color, Align.right)).width(RANK_WIDTH);
-            table.add(new Image(figureAtlas.findRegion(result.figure))).size(ICON_SIZE);
-            table.add(createLabel(result.name, color, Align.left)).width(NAME_WIDTH);
-            table.add(createLabel(String.valueOf(result.money), color, Align.right)).width(MONEY_WIDTH);
-            table.add(new Image(particleAtlas.findRegion(RegionNames.VFX_COIN_FACE))).size(ICON_SIZE);
-            table.row();
+            rows.add(createLabel((i + 1) + ".", color, Align.right)).width(RANK_WIDTH);
+            rows.add(new Image(figureAtlas.findRegion(result.figure))).size(ICON_SIZE);
+            rows.add(createLabel(result.name, color, Align.left)).width(NAME_WIDTH);
+            rows.add(createLabel(String.valueOf(result.money), color, Align.right)).width(MONEY_WIDTH);
+            rows.add(new Image(particleAtlas.findRegion(RegionNames.VFX_COIN_FACE))).size(ICON_SIZE);
+            rows.row();
         }
 
-        return table;
+        return rows;
     }
 
     private Label createLabel(String text, Color color, int align) {
@@ -164,17 +185,5 @@ public class LeaderboardScreen extends ScreenAdapter {
         if (index == 1) return Color.LIGHT_GRAY;
         if (index == 2) return BRONZE;
         return Color.WHITE;
-    }
-
-    private static class Result {
-        final String name;
-        final String figure;
-        final int money;
-
-        Result(String name, String figure, int money) {
-            this.name = name;
-            this.figure = figure;
-            this.money = money;
-        }
     }
 }

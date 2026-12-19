@@ -8,6 +8,7 @@ import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import feri.zanemersic.Main;
+import feri.zanemersic.common.GameManager;
 import feri.zanemersic.config.GameConfig;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
@@ -76,7 +77,7 @@ public class MenuScreen extends ScreenAdapter {
     }
 
     private Actor createBackground() {
-        Image background = new Image(backgroundAtlas.findRegion(RegionNames.BACKGROUND_3));
+        Image background = new Image(backgroundAtlas.findRegion(GameManager.INSTANCE.getBackgroundRegion()));
         background.setSize(GameConfig.WORLD_WIDTH, GameConfig.WORLD_HEIGHT);
         return background;
     }
@@ -102,6 +103,14 @@ public class MenuScreen extends ScreenAdapter {
             }
         });
 
+        TextButton settingsButton = createButton("SETTINGS");
+        settingsButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                game.setScreen(new SettingsScreen(game));
+            }
+        });
+
         TextButton quitButton = createButton("QUIT");
         quitButton.addListener(new ClickListener() {
             @Override
@@ -114,6 +123,7 @@ public class MenuScreen extends ScreenAdapter {
         buttonTable.defaults().width(800f).height(120f).padBottom(30f);
         buttonTable.add(playButton).row();
         buttonTable.add(leaderboardButton).row();
+        buttonTable.add(settingsButton).row();
         buttonTable.add(quitButton);
 
 
