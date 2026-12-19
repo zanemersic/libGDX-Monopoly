@@ -115,7 +115,7 @@ public class IntroScreen extends ScreenAdapter {
             float x = BOARD_X + col * TILE_SIZE;
             float y = BOARD_Y + row * TILE_SIZE;
 
-            Image tile = new Image(tileAtlas.findRegion(GameConfig.BOARD_LAYOUT[i]));
+            Image tile = new Image(tileAtlas.findRegion(GameConfig.BOARD_LAYOUT[23]));
             tile.setSize(TILE_SIZE, TILE_SIZE);
 
             tile.setPosition(x, GameConfig.WORLD_HEIGHT);
