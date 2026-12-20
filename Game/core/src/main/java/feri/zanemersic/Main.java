@@ -1,15 +1,20 @@
 package feri.zanemersic;
 
 import com.badlogic.gdx.Game;
+import com.badlogic.gdx.assets.AssetDescriptor;
 import com.badlogic.gdx.assets.AssetManager;
+import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import feri.zanemersic.assets.AssetDescriptors;
+import feri.zanemersic.common.GameManager;
 import feri.zanemersic.screen.IntroScreen;
+import com.badlogic.gdx.audio.Sound;
 
 public class Main extends Game {
     private AssetManager assetManager;
     private SpriteBatch batch;
+    private Music currentMusic;
 
     @Override
     public void create() {
@@ -36,7 +41,8 @@ public class Main extends Game {
         assetManager.load(AssetDescriptors.SOUND_PROPERTY_PURCHASED);
         assetManager.load(AssetDescriptors.SOUND_UPGRADE);
 
-        assetManager.load(AssetDescriptors.SOUND_MUSIC);
+        assetManager.load(AssetDescriptors.MENU_MUSIC);
+        assetManager.load(AssetDescriptors.GAME_MUSIC);
 
         assetManager.load(AssetDescriptors.SOUND_TILE_BLANK);
         assetManager.load(AssetDescriptors.SOUND_TILE_BANK);
@@ -72,6 +78,39 @@ public class Main extends Game {
 
     public SpriteBatch getBatch() {
         return batch;
+    }
+
+    public void playMusic(AssetDescriptor<Music> descriptor) {
+        Music music = assetManager.get(descriptor);
+
+        if (music != currentMusic) {
+            if (currentMusic != null) {
+                currentMusic.stop();
+            }
+            currentMusic = music;
+            currentMusic.setLooping(true);
+            currentMusic.setVolume(0.5f);
+        }
+
+        updateMusic();
+    }
+
+    public void updateMusic() {
+        if (currentMusic == null) return;
+
+        if (GameManager.INSTANCE.isMusicOn()) {
+            if (!currentMusic.isPlaying()) {
+                currentMusic.play();
+            }
+        } else {
+            currentMusic.pause();
+        }
+    }
+
+    public void playSound(AssetDescriptor<Sound> descriptor) {
+        if (GameManager.INSTANCE.isSoundOn()) {
+            assetManager.get(descriptor).play();
+        }
     }
 
     @Override

@@ -29,7 +29,8 @@ public final class AssetPaths {
     public static final String GAMEPLAY_UPGRADE_SOUND = "sounds/Gameplay/upgrade.wav";
 
     // MUSIC
-    public static final String MUSIC_SOUND = "sounds/Music/music.ogg";
+    public static final String MENU_MUSIC = "sounds/Music/music.ogg";
+    public static final String GAME_MUSIC = "sounds/Music/game-music.ogg";
 
     // TILES
     public static final String TILE_BANK_SOUND = "sounds/Tiles/bank.wav";

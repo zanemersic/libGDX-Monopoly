@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.g2d.ParticleEffect;
 import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.assets.loaders.ParticleEffectLoader.ParticleEffectParameter;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.audio.Music;
 
 public final class AssetDescriptors {
 
@@ -39,7 +40,8 @@ public final class AssetDescriptors {
     public static final AssetDescriptor<Sound> SOUND_UPGRADE = new AssetDescriptor<>(AssetPaths.GAMEPLAY_UPGRADE_SOUND, Sound.class);
 
     // MUSIC
-    public static final AssetDescriptor<Sound> SOUND_MUSIC = new AssetDescriptor<>(AssetPaths.MUSIC_SOUND, Sound.class);
+    public static final AssetDescriptor<Music> MENU_MUSIC = new AssetDescriptor<>(AssetPaths.MENU_MUSIC, Music.class);
+    public static final AssetDescriptor<Music> GAME_MUSIC = new AssetDescriptor<>(AssetPaths.GAME_MUSIC, Music.class);
 
     // TILES
     public static final AssetDescriptor<Sound> SOUND_TILE_BLANK = new AssetDescriptor<>(AssetPaths.TILE_BLANK_SOUND, Sound.class);

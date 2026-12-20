@@ -39,6 +39,7 @@ public class MenuScreen extends ScreenAdapter {
 
     @Override
     public void show() {
+        game.playMusic(AssetDescriptors.MENU_MUSIC);
         viewport = new FitViewport(GameConfig.WORLD_WIDTH, GameConfig.WORLD_HEIGHT);
         stage = new Stage(viewport, game.getBatch());
 
@@ -91,7 +92,7 @@ public class MenuScreen extends ScreenAdapter {
         playButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                Gdx.app.log("MenuScreen", "Play: GameScreen se ni narejen");
+                game.setScreen(new GameScreen(game));
             }
         });
 

@@ -206,6 +206,7 @@ public class SettingsScreen extends ScreenAdapter {
             public void changed(ChangeEvent event, Actor actor) {
                 boolean musicOn = button.isChecked();
                 GameManager.INSTANCE.setMusicOn(musicOn);
+                game.updateMusic();
                 button.setText(musicOn ? "ON" : "OFF");
             }
         });

@@ -47,6 +47,7 @@ public class IntroScreen extends ScreenAdapter {
 
     @Override
     public void show() {
+        game.playMusic(AssetDescriptors.MENU_MUSIC);
         viewport = new FitViewport(GameConfig.WORLD_WIDTH, GameConfig.WORLD_HEIGHT);
         stage = new Stage(viewport, game.getBatch());
 
