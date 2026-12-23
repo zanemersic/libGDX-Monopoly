@@ -143,10 +143,10 @@ public class LeaderboardScreen extends ScreenAdapter {
         Table header = new Table();
         header.defaults().pad(6f, 20f, 6f, 20f);
 
-        header.add(createLabel("#", Color.SKY, Align.right)).width(RANK_WIDTH);
+        header.add(createLabel("#", Color.SKY, Align.right, TEXT_SCALE)).width(RANK_WIDTH);
         header.add().width(ICON_SIZE);
-        header.add(createLabel("PLAYER", Color.SKY, Align.left)).width(NAME_WIDTH);
-        header.add(createLabel("MONEY", Color.SKY, Align.right)).width(MONEY_WIDTH);
+        header.add(createLabel("PLAYER", Color.SKY, Align.left, TEXT_SCALE)).width(NAME_WIDTH);
+        header.add(createLabel("MONEY", Color.SKY, Align.right, TEXT_SCALE)).width(MONEY_WIDTH);
         header.add().width(ICON_SIZE);
 
         return header;
@@ -157,14 +157,15 @@ public class LeaderboardScreen extends ScreenAdapter {
         rows.defaults().pad(6f, 20f, 6f, 20f);
 
         Array<GameResult> results = GameManager.INSTANCE.getResults();
-        for (int i = 0; i < results.size; i++) {
+        for (int i = 0; i < 5 && i < results.size; i++) {
             GameResult result = results.get(i);
             Color color = rankColor(i);
+            float size = textSize(i);
 
-            rows.add(createLabel((i + 1) + ".", color, Align.right)).width(RANK_WIDTH);
+            rows.add(createLabel((i + 1) + ".", color, Align.right, TEXT_SCALE)).width(RANK_WIDTH);
             rows.add(new Image(figureAtlas.findRegion(result.figure))).size(ICON_SIZE);
-            rows.add(createLabel(result.name, color, Align.left)).width(NAME_WIDTH);
-            rows.add(createLabel(String.valueOf(result.money), color, Align.right)).width(MONEY_WIDTH);
+            rows.add(createLabel(result.name, color, Align.left, size)).width(NAME_WIDTH);
+            rows.add(createLabel(String.valueOf(result.money), color, Align.right, TEXT_SCALE)).width(MONEY_WIDTH);
             rows.add(new Image(particleAtlas.findRegion(RegionNames.VFX_COIN_FACE))).size(ICON_SIZE);
             rows.row();
         }
@@ -172,11 +173,11 @@ public class LeaderboardScreen extends ScreenAdapter {
         return rows;
     }
 
-    private Label createLabel(String text, Color color, int align) {
+    private Label createLabel(String text, Color color, int align, float size) {
         Label label = new Label(text, skin, "white");
-        label.setFontScale(TEXT_SCALE);
         label.setColor(color);
         label.setAlignment(align);
+        label.setFontScale(size);
         return label;
     }
 
@@ -185,5 +186,10 @@ public class LeaderboardScreen extends ScreenAdapter {
         if (index == 1) return Color.LIGHT_GRAY;
         if (index == 2) return BRONZE;
         return Color.WHITE;
+    }
+
+    private float textSize(int index) {
+        if (index == 0) return TEXT_SCALE + 2f;
+        return TEXT_SCALE;
     }
 }

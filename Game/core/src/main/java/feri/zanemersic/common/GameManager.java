@@ -90,8 +90,6 @@ public class GameManager {
     public String getBackgroundRegion() {
         return GameConfig.BACKGROUNDS[backgroundIndex];
     }
-
-
     public Array<GameResult> getResults() {
         return results;
     }

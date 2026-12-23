@@ -3,7 +3,9 @@ package feri.zanemersic.screen;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
@@ -64,6 +66,15 @@ public class IntroScreen extends ScreenAdapter {
             Actions.delay(INTRO_DURATION - 0.5f),
             Actions.fadeOut(0.5f)
         ));
+
+        Gdx.input.setInputProcessor(stage);
+
+        stage.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                game.setScreen(new MenuScreen(game));
+            }
+        });
     }
 
     @Override
@@ -117,13 +128,13 @@ public class IntroScreen extends ScreenAdapter {
             float x = BOARD_X + col * TILE_SIZE;
             float y = BOARD_Y + row * TILE_SIZE;
 
-            Image tile = new Image(tileAtlas.findRegion(GameConfig.BOARD_LAYOUT[23]));
+            Image tile = new Image(tileAtlas.findRegion(GameConfig.BOARD_LAYOUT[i]));
             tile.setSize(TILE_SIZE, TILE_SIZE);
 
             tile.setPosition(x, GameConfig.WORLD_HEIGHT);
 
             tile.addAction(Actions.sequence(
-                Actions.delay(BOARD_START + i * 0.08f),
+                Actions.delay((27 - i) * 0.08f + BOARD_START),
                 Actions.moveTo(x, y, 0.4f, Interpolation.bounceOut)
             ));
 
@@ -146,15 +157,13 @@ public class IntroScreen extends ScreenAdapter {
             (GameConfig.WORLD_HEIGHT - titleContainer.getHeight()) / 2f
         );
 
-        titleContainer.setScale(0f);
+        titleContainer.setScale(0.5f);
         titleContainer.getColor().a = 0f;
 
         titleContainer.addAction(Actions.sequence(
             Actions.delay(BOARD_START + 2.6f),
-            Actions.parallel(
-                Actions.fadeIn(0.6f),
-                Actions.scaleTo(1f, 1f, 0.6f, Interpolation.swingOut)
-            )
+            Actions.fadeIn(0.6f),
+            Actions.scaleTo(1f, 1f, 0.6f, Interpolation.swingOut)
         ));
 
         stage.addActor(titleContainer);

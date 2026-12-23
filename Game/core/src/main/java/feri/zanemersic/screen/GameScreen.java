@@ -36,7 +36,7 @@ public class GameScreen extends ScreenAdapter {
     private static final float BOARD_Y = (GameConfig.WORLD_HEIGHT - BOARD_SIZE) / 2f;
 
     private static final float FIGURE_SIZE = 88f;
-    private static final float STEP_DURATION = 0.25f;
+    private static final float STEP_DURATION = 0.125f;
 
     // igralci: 0 = rdec, 1 = moder, 2 = zelen, 3 = rumen
     private static final String[] PLAYER_FIGURES = {
@@ -146,7 +146,7 @@ public class GameScreen extends ScreenAdapter {
         for (int player = 0; player < playerCount; player++) {
             Image figure = new Image(figureAtlas.findRegion(PLAYER_FIGURES[player]));
             figure.setSize(FIGURE_SIZE, FIGURE_SIZE);
-            Vector2 position = figurePosition(0, player);
+            Vector2 position = figurePosition(7, player);
             figure.setPosition(position.x, position.y);
             figures[player] = figure;
             stage.addActor(figure);
@@ -202,11 +202,11 @@ public class GameScreen extends ScreenAdapter {
 
         game.playSound(AssetDescriptors.SOUND_DICE_HIT);
 
-        final int roll = MathUtils.random(1, 6);
+        final int roll = MathUtils.random(1, 12);
 
         SequenceAction spin = Actions.sequence();
         for (int i = 0; i < 8; i++) {
-            spin.addAction(Actions.run(() -> diceLabel.setText(String.valueOf(MathUtils.random(1, 6)))));
+            spin.addAction(Actions.run(() -> diceLabel.setText(String.valueOf(MathUtils.random(1, 12)))));
             spin.addAction(Actions.delay(0.06f));
         }
         spin.addAction(Actions.run(() -> {
@@ -226,7 +226,7 @@ public class GameScreen extends ScreenAdapter {
             Vector2 target = figurePosition(tile, player);
             walk.addAction(Actions.moveTo(target.x, target.y, STEP_DURATION, Interpolation.pow2Out));
             walk.addAction(Actions.run(() -> game.playSound(AssetDescriptors.SOUND_FIGURE_MOVE)));
-            walk.addAction(Actions.delay(0.05f));
+            walk.addAction(Actions.delay(0.025f));
         }
 
         positions[player] = (start + steps) % GameConfig.BOARD_LAYOUT.length;

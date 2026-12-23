@@ -3,7 +3,9 @@ package feri.zanemersic.screen;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.assets.AssetManager;
+import com.badlogic.gdx.math.Interpolation;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
@@ -31,6 +33,11 @@ public class MenuScreen extends ScreenAdapter {
     private Stage stage;
     private Skin skin;
     private TextureAtlas backgroundAtlas;
+    private TextureAtlas figureAtlas;
+    private int currentFigure = 0;
+    private static final String[] PLAYER_FIGURES = {
+        RegionNames.RED_FIGURE, RegionNames.BLUE_FIGURE, RegionNames.GREEN_FIGURE, RegionNames.YELLOW_FIGURE
+    };
 
     public MenuScreen(Main game) {
         this.game = game;
@@ -45,6 +52,7 @@ public class MenuScreen extends ScreenAdapter {
 
         skin = assetManager.get(AssetDescriptors.UI_SKIN);
         backgroundAtlas = assetManager.get(AssetDescriptors.BACKGROUND_ATLAS);
+        figureAtlas = assetManager.get(AssetDescriptors.FIGURE_ATLAS);
 
         stage.addActor(createBackground());
         stage.addActor(createUi());
@@ -83,6 +91,30 @@ public class MenuScreen extends ScreenAdapter {
         return background;
     }
 
+    private Actor createFigure() {
+        Image figure = new Image(figureAtlas.findRegion(PLAYER_FIGURES[currentFigure]));
+
+        figure.addAction(Actions.forever(Actions.sequence(
+            Actions.scaleTo(1.5f, 1.5f, 1f, Interpolation.swingOut),
+            Actions.scaleTo(1f, 1f, 1f, Interpolation.swingIn)))
+        );
+
+        figure.addListener(new ClickListener() {
+
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                if (currentFigure > 2) {
+                    currentFigure = 0;
+                } else {
+                    currentFigure++;
+                }
+                figure.setDrawable(new TextureRegionDrawable(figureAtlas.findRegion(PLAYER_FIGURES[currentFigure])));
+            }
+        });
+
+        return figure;
+    }
+
     private Actor createUi() {
         Label title = new Label("MONOPOLY", skin, "white");
         title.setFontScale(4f);
@@ -100,7 +132,10 @@ public class MenuScreen extends ScreenAdapter {
         leaderboardButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                game.setScreen(new LeaderboardScreen(game));
+                stage.getRoot().addAction(Actions.sequence(
+                    Actions.fadeOut(0.5f),
+                    Actions.run(() -> game.setScreen(new LeaderboardScreen(game)))
+                ));
             }
         });
 
@@ -109,6 +144,22 @@ public class MenuScreen extends ScreenAdapter {
             @Override
             public void clicked(InputEvent event, float x, float y) {
                 game.setScreen(new SettingsScreen(game));
+            }
+        });
+
+        TextButton introButton = createButton("INTRO");
+        introButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                game.setScreen(new IntroScreen(game));
+            }
+        });
+
+        TextButton creditsButton = createButton("CREDITS");
+        creditsButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                game.setScreen(new CreditsScreen(game));
             }
         });
 
@@ -125,11 +176,14 @@ public class MenuScreen extends ScreenAdapter {
         buttonTable.add(playButton).row();
         buttonTable.add(leaderboardButton).row();
         buttonTable.add(settingsButton).row();
+        buttonTable.add(introButton).row();
+        buttonTable.add(creditsButton).row();
         buttonTable.add(quitButton);
 
 
         Table root = new Table();
         root.setFillParent(true);
+        root.add(createFigure()).width(128f).height(128f).row();
         root.add(title).padBottom(80f).row();
         root.add(buttonTable);
 
